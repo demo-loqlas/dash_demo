@@ -1,0 +1,56 @@
+Tictactoe.html
+<!DOCTYPE html>
+<html lang="en">  
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1><span class="x-text">TIC</span> TAC <span class="o-text">TOE</span></h1>
+        <!-- Choose the game mode -->
+         <div class="mode-box">
+            <button class="mode-btn active" id="btn-pvp">2 Players</button>
+            <button class="mode-btn" id="btn-cpu">vs Computer</button>
+         </div>
+         <!-- Score board -->
+    <div class="scoreboard">
+        <div class="score-board turn" id="card-x">
+        <p id="name-x">PLAYER X</p>
+        <h2 id="score-x">0</h2>
+        </div>
+        <div class="score-card" id="card-d">
+            <p>DRAWS</p>
+            <h2 id="score-d">0</h2>
+        </div>
+        <div class="score-card" id="card-o">
+            <p id="name-o">PLAYER O</p>
+            <h2 id="score-o">0</h2>
+        </div>
+    </div>
+
+    <!-- Shows whose turn it is / who won -->
+     <div id="message">Player X's turn</div>
+
+     <!-- the 9 boxes are created by JavaScript -->
+      <div class="board turn-X" id="board"></div>
+
+      <div class="buttons">
+        <button class="btn btn-new" id="btn-new">New Game</button>
+        <button class="btn btn-reset" id="btn-reset">Reset Score</button>
+        </div>
+      </div>
+
+      <!-- Popup shown when the game ends -->
+       <div class="popup" id="popup">
+        <div class="popup-box">
+            <div class="trophy" id="pop-icon"></div>
+            <h2 id="popup-text">X Wins!</h2>
+            <button id="popup-btn">Play again</button>
+        </div>
+       </div>
+    <script src="script.js"></script>
+</body>
+</html>

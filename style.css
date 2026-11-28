@@ -1,0 +1,328 @@
+/* =====================================================
+   TIC TAC TOE - Mini Project (CSS)
+   ===================================================== */
+
+/* ---------- Colors used in the whole project ---------- */
+:root {
+  --dark: #0f0c29;
+  --x-color: #00e5ff;      /* blue glow for X */
+  --o-color: #ff4081;      /* pink glow for O */
+  --win-color: #ffd740;    /* gold for the winning cells */
+  --white: #ffffff;
+}
+
+/* ---------- Basic reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Page background (animated gradient) ---------- */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--white);
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1b2a49);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Main game box (glass effect) ---------- */
+.container {
+  width: 380px;
+  max-width: 94vw;
+  padding: 25px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Heading ---------- */
+h1 {
+  font-size: 2rem;
+  letter-spacing: 6px;
+  margin-bottom: 18px;
+}
+
+h1 .x-text {
+  color: var(--x-color);
+  text-shadow: 0 0 15px var(--x-color);
+}
+
+h1 .o-text {
+  color: var(--o-color);
+  text-shadow: 0 0 15px var(--o-color);
+}
+
+/* ---------- Mode buttons (2 Players / vs Computer) ---------- */
+.mode-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mode-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mode-btn.active {
+  background: linear-gradient(45deg, var(--x-color), var(--o-color));
+  border-color: transparent;
+  box-shadow: 0 0 18px rgba(255, 64, 129, 0.5);
+}
+
+/* ---------- Score board ---------- */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.score-card {
+  flex: 1;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.score-card p {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.score-card h2 {
+  font-size: 1.6rem;
+}
+
+#card-x h2 { color: var(--x-color); }
+#card-o h2 { color: var(--o-color); }
+
+/* The card of the player whose turn it is gets a glow */
+#card-x.turn {
+  border-color: var(--x-color);
+  box-shadow: 0 0 15px var(--x-color);
+}
+#card-o.turn {
+  border-color: var(--o-color);
+  box-shadow: 0 0 15px var(--o-color);
+}
+
+/* ---------- Message under the scoreboard ---------- */
+#message {
+  height: 28px;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* ---------- The game board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+/* Each small box */
+.cell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  transition: background 0.3s;
+}
+
+/* Remove outer borders so the board looks like a # sign */
+.cell:nth-child(-n+3)     { border-top: none; }
+.cell:nth-child(n+7)      { border-bottom: none; }
+.cell:nth-child(3n+1)     { border-left: none; }
+.cell:nth-child(3n)       { border-right: none; }
+
+.cell.empty:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Small preview of the mark when you hover over an empty box */
+.board.turn-x .cell.empty:hover::before {
+  content: "X";
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--x-color);
+  opacity: 0.3;
+}
+.board.turn-o .cell.empty:hover::before {
+  content: "O";
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--o-color);
+  opacity: 0.3;
+}
+
+/* ---------- Drawing X using CSS (two crossed lines) ---------- */
+.cell.x::before,
+.cell.x::after {
+  content: "";
+  position: absolute;
+  width: 70%;
+  height: 9px;
+  border-radius: 10px;
+  background: var(--x-color);
+  box-shadow: 0 0 15px var(--x-color);
+  animation: drawX 0.35s ease forwards;
+}
+.cell.x::before { transform: rotate(45deg); }
+.cell.x::after  { transform: rotate(-45deg); }
+
+@keyframes drawX {
+  from { width: 0; }
+  to   { width: 70%; }
+}
+
+/* ---------- Drawing O using CSS (a circle with a border) ---------- */
+.cell.o::before {
+  content: "";
+  width: 58%;
+  aspect-ratio: 1;
+  border: 9px solid var(--o-color);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--o-color), inset 0 0 15px var(--o-color);
+  animation: drawO 0.35s ease forwards;
+}
+
+@keyframes drawO {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+/* ---------- Winning boxes ---------- */
+.cell.win {
+  background: rgba(255, 215, 64, 0.2);
+  animation: blink 0.7s infinite alternate;
+}
+
+@keyframes blink {
+  from { box-shadow: inset 0 0 5px var(--win-color); }
+  to   { box-shadow: inset 0 0 30px var(--win-color); }
+}
+
+/* ---------- Buttons at the bottom ---------- */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--white);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-new {
+  background: linear-gradient(45deg, var(--x-color), #7c4dff);
+}
+
+.btn-reset {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Result popup ---------- */
+.popup {
+  position: fixed;
+  inset: 0;
+  display: none;               /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10;
+}
+
+.popup.show {
+  display: flex;
+}
+
+.popup-box {
+  padding: 35px 45px;
+  text-align: center;
+  border-radius: 22px;
+  background: #1c1a3d;
+  border: 2px solid var(--win-color);
+  box-shadow: 0 0 40px rgba(255, 215, 64, 0.5);
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.popup-box h2 {
+  font-size: 1.8rem;
+  margin: 10px 0 20px;
+  color: var(--win-color);
+}
+
+.popup-box .trophy {
+  font-size: 3.5rem;
+}
+
+.popup-box button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #222;
+  background: var(--win-color);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 400px) {
+  h1 { font-size: 1.5rem; letter-spacing: 3px; }
+}
